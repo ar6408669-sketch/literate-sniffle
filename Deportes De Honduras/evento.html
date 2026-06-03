@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="description" content="Eventos deportivos Honduras 2026 — Copa Mundial, torneos, competencias y más."/>
+  <title>Honduras Deporte | Eventos 2026</title>
+  <link rel="icon" href="Logo.jpg"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+  <link href="css/style.css" rel="stylesheet"/>
+  <style>
+    /* COUNTDOWN */
+    .countdown-wrap {
+      background: linear-gradient(135deg,#5c0000,#8b0000,#002a5e);
+      border: 2px solid rgba(244,192,48,.4);
+      border-radius: 16px; padding: 2.5rem; text-align: center;
+    }
+    .countdown-label { font-family:'Bebas Neue',sans-serif; letter-spacing:4px; font-size:.8rem; color:var(--dorado); margin-bottom:1.5rem; display:block; }
+    .countdown-event-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(1.6rem,3.5vw,2.8rem); color:var(--blanco); margin-bottom:.4rem; line-height:1.1; }
+    .countdown-event-sub { color:var(--texto); font-size:.9rem; margin-bottom:2rem; }
+    .cd-boxes { display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; }
+    .cd-box { background:rgba(0,0,0,.4); border:1px solid rgba(244,192,48,.25); border-radius:10px; padding:1.2rem 1.4rem; min-width:80px; }
+    .cd-num { font-family:'Bebas Neue',sans-serif; font-size:3rem; color:var(--dorado); line-height:1; display:block; }
+    .cd-unit { font-family:'Bebas Neue',sans-serif; font-size:.7rem; letter-spacing:3px; color:rgba(240,244,250,.35); }
+
+    /* MUNDIAL HERO */
+    .mundial-hero {
+      background: linear-gradient(135deg,#5c0000 0%,#8b0000 35%,#003f88 70%,#001a44 100%);
+      border: 1px solid rgba(244,192,48,.3);
+      border-radius: 16px; padding: 2.5rem;
+      position: relative; overflow: hidden;
+    }
+    .mundial-hero::before {
+      content:''; position:absolute; top:-50%; right:-10%;
+      width:300px; height:300px;
+      background: radial-gradient(circle, rgba(244,192,48,.12), transparent 70%);
+      border-radius:50%;
+    }
+    .mundial-hero-content { position:relative; z-index:2; }
+    .mundial-flag-row { display:flex; gap:.5rem; margin-bottom:1.2rem; flex-wrap:wrap; }
+    .mflag { font-size:1.8rem; }
+
+    /* EVENTO FEATURED */
+    .event-featured { position:relative; border-radius:16px; overflow:hidden; min-height:380px; display:flex; align-items:flex-end; border:1px solid rgba(0,155,222,.2); transition:border-color .35s; }
+    .event-featured:hover { border-color:var(--celeste); }
+    .ef-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+    .event-featured:hover .ef-img { transform:scale(1.05); }
+    .ef-over { position:relative; z-index:2; background:linear-gradient(to top,rgba(7,9,15,1) 0%,rgba(7,9,15,.6) 50%,transparent 100%); padding:2rem; width:100%; }
+    .ef-badge { display:inline-flex; align-items:center; gap:.4rem; background:var(--dorado); color:var(--oscuro); font-family:'Bebas Neue',sans-serif; font-size:.7rem; letter-spacing:2.5px; padding:.3rem .85rem; border-radius:3px; margin-bottom:.7rem; }
+    .ef-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(1.5rem,3vw,2.4rem); color:var(--blanco); margin-bottom:.7rem; line-height:1.1; }
+    .ef-meta { display:flex; flex-wrap:wrap; gap:1rem; color:rgba(240,244,250,.5); font-size:.82rem; }
+
+    /* EVENTO CARD */
+    .ev-card { background:var(--gris); border:1px solid rgba(0,155,222,.12); border-radius:12px; overflow:hidden; transition:all .35s; height:100%; display:flex; flex-direction:column; }
+    .ev-card:hover { transform:translateY(-7px); border-color:var(--celeste); box-shadow:0 20px 45px rgba(0,155,222,.13); }
+    .ev-header { background:linear-gradient(135deg,#001535,#002a5e); padding:1.2rem 1.5rem; display:flex; align-items:center; gap:1.1rem; }
+    .ev-date-box { background:var(--dorado); border-radius:8px; padding:.5rem .85rem; text-align:center; min-width:54px; flex-shrink:0; }
+    .ev-day { font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--oscuro); line-height:1; }
+    .ev-mon { font-family:'Bebas Neue',sans-serif; font-size:.65rem; letter-spacing:2px; color:var(--oscuro); }
+    .ev-htitle { font-family:'Bebas Neue',sans-serif; font-size:1.05rem; color:var(--blanco); letter-spacing:.5px; margin-bottom:.3rem; }
+    .ev-hloc { font-size:.78rem; color:var(--celeste); display:flex; align-items:center; gap:.4rem; }
+    .ev-body { padding:1.2rem 1.5rem; flex:1; display:flex; flex-direction:column; }
+    .ev-desc { color:rgba(240,244,250,.5); font-size:.88rem; line-height:1.75; flex:1; }
+    .ev-tags { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1rem; }
+    .ev-tag { font-family:'Bebas Neue',sans-serif; font-size:.65rem; letter-spacing:2px; padding:.22rem .65rem; border-radius:2px; }
+    .ev-footer { padding:.9rem 1.5rem; border-top:1px solid rgba(255,255,255,.06); display:flex; justify-content:space-between; align-items:center; }
+    .ev-price { font-family:'Bebas Neue',sans-serif; font-size:.85rem; color:var(--dorado); letter-spacing:1px; }
+    .btn-ev { font-family:'Bebas Neue',sans-serif; font-size:.78rem; letter-spacing:2px; padding:.45rem 1.1rem; border:1px solid var(--celeste); color:var(--celeste); background:transparent; border-radius:3px; text-decoration:none; transition:all .28s; }
+    .btn-ev:hover { background:var(--celeste); color:var(--oscuro); }
+
+    /* CARD MUNDIAL PARTIDO */
+    .match-card {
+      background: var(--gris);
+      border: 1px solid rgba(244,192,48,.2);
+      border-radius: 12px; padding: 1.5rem;
+      transition: all .35s;
+    }
+    .match-card:hover { border-color: var(--dorado); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(244,192,48,.1); }
+    .match-header { font-family:'Bebas Neue',sans-serif; font-size:.7rem; letter-spacing:3px; color:var(--dorado); margin-bottom:1rem; display:flex; align-items:center; gap:.4rem; }
+    .match-teams { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .match-team { text-align:center; flex:1; }
+    .match-flag { font-size:2.5rem; display:block; margin-bottom:.4rem; }
+    .match-name { font-family:'Bebas Neue',sans-serif; font-size:.95rem; letter-spacing:1px; color:var(--blanco); }
+    .match-vs { font-family:'Bebas Neue',sans-serif; font-size:1.8rem; color:rgba(255,255,255,.2); }
+    .match-footer { margin-top:1rem; padding-top:.8rem; border-top:1px solid rgba(255,255,255,.07); display:flex; justify-content:space-between; font-size:.75rem; color:rgba(240,244,250,.4); }
+
+    /* CALENDARIO */
+    .cal-wrap { background:var(--gris); border:1px solid rgba(0,155,222,.14); border-radius:14px; overflow:hidden; }
+    .cal-header { background:linear-gradient(135deg,#001535,#002a5e); padding:1.2rem 1.5rem; display:flex; justify-content:space-between; align-items:center; }
+    .cal-month { font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:2px; color:var(--blanco); }
+    .cal-nav { background:none; border:1px solid rgba(0,155,222,.3); color:var(--celeste); border-radius:4px; width:32px; height:32px; cursor:pointer; transition:all .25s; font-size:.9rem; }
+    .cal-nav:hover { background:var(--celeste); color:var(--oscuro); border-color:var(--celeste); }
+    .cal-days-header { display:grid; grid-template-columns:repeat(7,1fr); padding:.7rem 1rem 0; }
+    .cal-day-name { font-family:'Bebas Neue',sans-serif; font-size:.72rem; letter-spacing:2px; color:rgba(240,244,250,.3); text-align:center; padding:.4rem 0; }
+    .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; padding:.5rem 1rem 1rem; }
+    .cal-cell { aspect-ratio:1; display:flex; align-items:center; justify-content:center; border-radius:6px; font-family:'Bebas Neue',sans-serif; font-size:.9rem; color:rgba(240,244,250,.4); cursor:pointer; transition:all .22s; position:relative; }
+    .cal-cell:hover { background:rgba(0,155,222,.12); color:var(--blanco); }
+    .cal-cell.today { background:var(--celeste); color:var(--oscuro); }
+    .cal-cell.has-event { color:var(--blanco); }
+    .cal-cell.has-event::after { content:''; position:absolute; bottom:4px; left:50%; transform:translateX(-50%); width:5px; height:5px; border-radius:50%; background:var(--dorado); }
+    .cal-cell.mundial-day { background:rgba(139,0,0,.4); color:var(--dorado); border:1px solid rgba(244,192,48,.3); }
+    .cal-cell.mundial-day::after { background:#ff4040; }
+    .cal-cell.empty { cursor:default; }
+    .cal-legend { padding:.5rem 1rem 1rem; display:flex; gap:1.2rem; flex-wrap:wrap; }
+    .cal-leg-item { display:flex; align-items:center; gap:.4rem; font-size:.72rem; color:rgba(240,244,250,.4); }
+    .cal-leg-dot { width:8px; height:8px; border-radius:50%; }
+
+    /* SEDE CARD */
+    .sede-card { background:var(--gris); border:1px solid rgba(0,155,222,.12); border-radius:12px; overflow:hidden; transition:all .35s; }
+    .sede-card:hover { border-color:var(--celeste); transform:translateY(-5px); }
+    .sede-img { width:100%; height:160px; object-fit:cover; display:block; transition:transform .45s; }
+    .sede-card:hover .sede-img { transform:scale(1.06); }
+    .sede-body { padding:1.2rem; }
+    .sede-name { font-family:'Bebas Neue',sans-serif; font-size:1.1rem; color:var(--blanco); margin-bottom:.3rem; letter-spacing:.5px; }
+    .sede-city { font-size:.75rem; letter-spacing:2px; color:var(--celeste); margin-bottom:.6rem; display:flex; align-items:center; gap:.4rem; }
+    .sede-desc { color:rgba(240,244,250,.5); font-size:.85rem; line-height:1.7; }
+
+    .filter-btn { font-family:'Bebas Neue',sans-serif; letter-spacing:2px; font-size:.82rem; padding:.42rem 1.1rem; border:1px solid rgba(0,155,222,.3); color:rgba(240,244,250,.6); background:transparent; border-radius:3px; cursor:pointer; transition:all .28s; }
+    .filter-btn:hover, .filter-btn.active { background:var(--celeste); border-color:var(--celeste); color:var(--oscuro); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="navbar navbar-expand-lg px-3">
+  <div class="container-xl">
+    <a class="navbar-brand" href="index.html"><i class="fa-solid fa-flag me-2" style="color:var(--celeste)"></i>HN<span>DEPORTE</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto gap-1 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house fa-sm me-1"></i>Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="futbol.html"><i class="fa-solid fa-futbol fa-sm me-1"></i>Fútbol</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="otros-deportes.html" role="button" data-bs-toggle="dropdown">
+            <i class="fa-solid fa-medal fa-sm me-1"></i>Otros Deportes
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="otros-deportes.html#atletismo"><i class="fa-solid fa-person-running me-2"></i>Atletismo</a></li>
+            <li><a class="dropdown-item" href="otros-deportes.html#beisbol"><i class="fa-solid fa-baseball me-2"></i>Béisbol</a></li>
+            <li><a class="dropdown-item" href="otros-deportes.html#natacion"><i class="fa-solid fa-person-swimming me-2"></i>Natación</a></li>
+            <li><a class="dropdown-item" href="otros-deportes.html#baloncesto"><i class="fa-solid fa-basketball me-2"></i>Baloncesto</a></li>
+            <li><hr class="dropdown-divider"/></li>
+            <li><a class="dropdown-item" href="otros-deportes.html"><i class="fa-solid fa-ellipsis me-2"></i>Ver todos</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="noticias.html"><i class="fa-solid fa-newspaper fa-sm me-1"></i>Noticias</a></li>
+        <li class="nav-item"><a class="nav-link active" href="evento.html"><i class="fa-solid fa-calendar-days fa-sm me-1"></i>Eventos</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<header class="page-hero" style="padding-top:100px;padding-bottom:3rem;min-height:40vh;">
+  <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1600&q=80');"></div>
+  <div class="page-hero-grad"></div>
+  <div class="container-xl page-hero-content">
+    <span class="page-eyebrow"><i class="fa-solid fa-calendar-days me-2"></i>Agenda deportiva · 2026</span>
+    <h1 class="page-title">EVENTOS <span class="c">2026</span></h1>
+    <p class="page-desc">El año más grande del deporte hondureño: Copa Mundial FIFA 2026, Juegos Centroamericanos, torneos nacionales y mucho más. Honduras vive su momento histórico.</p>
+  </div>
+</header>
+
+<!-- MUNDIAL SECTION -->
+<section class="bg-dark-hn" style="padding:3.5rem 0;">
+  <div class="container-xl">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6 reveal-l">
+        <div class="mundial-hero">
+          <div class="mundial-hero-content">
+            <div class="mundial-flag-row">
+              <span class="mflag">🇭🇳</span>
+              <span class="mflag">🇺🇸</span>
+              <span class="mflag">🇨🇦</span>
+              <span class="mflag">🇲🇽</span>
+            </div>
+            <span style="font-family:'Bebas Neue',sans-serif;letter-spacing:4px;font-size:.75rem;color:var(--dorado);display:block;margin-bottom:.6rem;"><i class="fa-solid fa-trophy me-1"></i>COPA MUNDIAL FIFA 2026</span>
+            <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3rem);color:var(--blanco);line-height:1;margin-bottom:.8rem;">HONDURAS DE REGRESO<br><span style="color:var(--dorado);">AL MUNDIAL</span></h2>
+            <p style="color:rgba(255,255,255,.65);font-size:.95rem;line-height:1.8;margin-bottom:1.5rem;">Después de 44 años de espera, la Selección Nacional clasifica al Mundial 2026 celebrado en Estados Unidos, Canadá y México. La «H» vuelve a rugir en el máximo escenario del fútbol mundial.</p>
+            <div class="row g-2 mb-3">
+              <div class="col-6"><div class="stat-box" style="padding:1rem;"><span class="stat-num" style="font-size:1.8rem;">44</span><span class="stat-lbl">Años de espera</span></div></div>
+              <div class="col-6"><div class="stat-box" style="padding:1rem;"><span class="stat-num" style="font-size:1.8rem;">3</span><span class="stat-lbl">Rivales en grupos</span></div></div>
+            </div>
+            <a href="https://www.fifa.com" target="_blank" class="btn-primary-hn"><i class="fa-solid fa-globe me-2"></i>Sitio oficial FIFA 2026</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 reveal-r">
+        <span class="sec-label"><i class="fa-solid fa-futbol me-2"></i>Partidos de Honduras · Fase de Grupos</span>
+        <h3 class="sec-title" style="font-size:1.8rem;">Calendario mundialista<span class="line"></span></h3>
+        <div class="d-flex flex-column gap-3">
+          <div class="match-card">
+            <div class="match-header"><i class="fa-solid fa-circle-dot"></i>GRUPO G · PARTIDO 1 · 16 JUNIO 2026</div>
+            <div class="match-teams">
+              <div class="match-team"><span class="match-flag">🇭🇳</span><div class="match-name">Honduras</div></div>
+              <div class="match-vs">VS</div>
+              <div class="match-team"><span class="match-flag">🇫🇷</span><div class="match-name">Francia</div></div>
+            </div>
+            <div class="match-footer">
+              <span><i class="fa-solid fa-location-dot me-1"></i>AT&T Stadium, Dallas</span>
+              <span><i class="fa-solid fa-clock me-1"></i>7:00 PM HN</span>
+            </div>
+          </div>
+          <div class="match-card">
+            <div class="match-header"><i class="fa-solid fa-circle-dot"></i>GRUPO G · PARTIDO 2 · 21 JUNIO 2026</div>
+            <div class="match-teams">
+              <div class="match-team"><span class="match-flag">🇧🇷</span><div class="match-name">Brasil</div></div>
+              <div class="match-vs">VS</div>
+              <div class="match-team"><span class="match-flag">🇭🇳</span><div class="match-name">Honduras</div></div>
+            </div>
+            <div class="match-footer">
+              <span><i class="fa-solid fa-location-dot me-1"></i>SoFi Stadium, Los Ángeles</span>
+              <span><i class="fa-solid fa-clock me-1"></i>6:00 PM HN</span>
+            </div>
+          </div>
+          <div class="match-card">
+            <div class="match-header"><i class="fa-solid fa-circle-dot"></i>GRUPO G · PARTIDO 3 · 25 JUNIO 2026</div>
+            <div class="match-teams">
+              <div class="match-team"><span class="match-flag">🇭🇳</span><div class="match-name">Honduras</div></div>
+              <div class="match-vs">VS</div>
+              <div class="match-team"><span class="match-flag">🇸🇳</span><div class="match-name">Senegal</div></div>
+            </div>
+            <div class="match-footer">
+              <span><i class="fa-solid fa-location-dot me-1"></i>Rose Bowl, Pasadena</span>
+              <span><i class="fa-solid fa-clock me-1"></i>5:00 PM HN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="bg-gris-hn" style="padding:3rem 0;">
+  <div class="container-xl">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 reveal">
+        <div class="countdown-wrap">
+          <span class="countdown-label"><i class="fa-solid fa-fire me-2"></i>Próximo partido de Honduras</span>
+          <h2 class="countdown-event-title">🇭🇳 Honduras vs Francia 🇫🇷</h2>
+          <p class="countdown-event-sub"><i class="fa-solid fa-location-dot me-1" style="color:var(--celeste)"></i>AT&T Stadium, Dallas, Texas · Copa Mundial FIFA 2026</p>
+          <div class="cd-boxes">
+            <div class="cd-box"><span class="cd-num" id="cd-days">00</span><span class="cd-unit">DÍAS</span></div>
+            <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-unit">HORAS</span></div>
+            <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-unit">MIN</span></div>
+            <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-unit">SEG</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TODOS LOS EVENTOS -->
+<section class="bg-dark-hn">
+  <div class="container-xl">
+    <div class="row align-items-center mb-5">
+      <div class="col reveal-l">
+        <span class="sec-label"><i class="fa-solid fa-calendar-days me-2"></i>Agenda completa</span>
+        <h2 class="sec-title">Todos los eventos 2026<span class="line"></span></h2>
+      </div>
+      <div class="col-auto reveal-r">
+        <div class="d-flex gap-2 flex-wrap">
+          <button class="filter-btn active" onclick="filterEv('all',this)">Todos</button>
+          <button class="filter-btn" onclick="filterEv('mundial',this)"><i class="fa-solid fa-trophy me-1"></i>Mundial</button>
+          <button class="filter-btn" onclick="filterEv('nacional',this)"><i class="fa-solid fa-futbol me-1"></i>Nacional</button>
+          <button class="filter-btn" onclick="filterEv('atletismo',this)"><i class="fa-solid fa-medal me-1"></i>Atletismo</button>
+          <button class="filter-btn" onclick="filterEv('internacional',this)"><i class="fa-solid fa-globe me-1"></i>Internacional</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4" id="ev-grid">
+
+      <div class="col-md-6 col-lg-4 ev-item reveal" data-cat="mundial">
+        <div class="ev-card">
+          <div class="ev-header">
+            <div class="ev-date-box"><div class="ev-day">16</div><div class="ev-mon">JUN</div></div>
+            <div>
+              <div class="ev-htitle">Honduras vs Francia · Copa Mundial FIFA</div>
+              <div class="ev-hloc"><i class="fa-solid fa-location-dot"></i>AT&T Stadium, Dallas, Texas</div>
+            </div>
+          </div>
+          <div class="ev-body">
+            <p class="ev-desc">El debut histórico de Honduras en el Mundial 2026. La «H» enfrenta al campeón del mundo Francia en el primer partido de la fase de grupos del Grupo G.</p>
+            <div class="ev-tags">
+              <span class="ev-tag" style="background:rgba(255,100,0,.12);color:#ff8040;border:1px solid rgba(255,100,0,.25);font-family:'Bebas Neue',sans-serif;font-size:.65rem;letter-spacing:2px;"><i class="fa-solid fa-trophy me-1"></i>Mundial 2026</span>
+              <span class="ev-tag" style="background:rgba(244,192,48,.12);color:var(--dorado);border:1px solid rgba(244,192,48,.25);font-family:'Bebas Neue',sans-serif;font-size:.65rem;letter-spacing:2px;"><i class="fa-solid fa-fire me-1"></i>Debut histórico</span>
+            </div>
+          </div>
+          <div class="ev-footer">
+            <span class="ev-price"><i class="fa-solid fa-ticket me-1"></i>$120 – $850 USD</span>
+            <a href="https://www.fifa.com" target="_blank" class="btn-ev">FIFA.com <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 ev-item reveal" data-cat="mundial">
+        <div class="ev-card">
+          <div class="ev-header">
+            <div class="ev-date-box"><div class="ev-day">21</div><div class="ev-mon">JUN</div></div>
+            <div>
+              <div class="ev-htitle">Brasil vs Honduras · Copa Mundial FIFA</div>
+              <div class="ev-hloc"><i class="fa-solid fa-location-dot"></i>SoFi Stadium, Los Ángeles</div>
+            </div>
+          </div>
+          <div class="ev-body">
+            <p class="ev-desc">El partido más esperado del Grupo G. Honduras desafía a Brasil, cinco veces campeón del mundo, en el estadio más moderno de Estados Unidos.</p>
+            <div class="ev-tags">
+              <span class="ev-tag" style="background:rgba(255,100,0,.12);color:#ff8040;border:1px solid rgba(255,100,0,.25);font-family:'Bebas Neue',sans-serif;font-size:.65rem;letter-spacing:2px;"><i class="fa-solid fa-trophy me-1"></i>Mundial 2026</span>
+              <span class="ev-tag" style="background:rgba(0,200,100,.1);color:#00c864;border:1px solid rgba(0,200,100,.25);font-family:'Bebas Neue',sans-serif;font-size:.65rem;letter-spacing:2px;">Grupo G</span>
+            </div>
+          </div>
+          <div class="ev-footer">
+            <span class="ev-price"><i class="fa-solid fa-ticket me-1"></i>$150 – $1,200 USD</span>
+            <a href="https://www.fifa.com" target="_blank" class="btn-ev">FIFA.com <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 ev-item reveal" data-cat="mundial">
+        <div class="ev-card">
+          <div class="ev-header">
+            <div class="ev-date-box"><div class="ev-day">25</div><div class="ev-mon">JUN</div></div>
+            <div>
+              <div class="ev-htitle">Honduras vs Senegal · Copa Mundial FIFA</div>
+              <div class="ev-hloc"><i class="fa-solid fa-location-dot"></i>Rose Bowl, Pasadena</div>
+            </div>
+          </div>
+          <div class="ev-body">
+            <p class="ev-desc">El decisivo tercer partido del grupo. Honduras necesita una victoria para soñar con la clasificación a los octavos de final del Mundial 2026.</p>
+            <div class="ev-tags">
+              <span class="ev-tag" style="background:rgba(255,100,0,.12);color:#ff8040;border:1px solid rgba(255,100,0,.25);font-family:'Bebas Neue',sans-serif;font-size:.65rem;letter-spacing:2px;"><i class="fa-solid fa-trophy me-1"></i>Mundial 2026</span>
+              <span class="ev-tag" style="background:rgba(255,50,50,.1);color:#ff6060;border:1px solid rgba(255,50,50,.25);font-family:'Bebas Neue',sans-serif;font-size:.65rem;letter-spacing:2px;"><i class="fa-solid fa-bolt me-1"></i>Decisivo</span>
+            </div>
+          </div>
+          <div class="ev-footer">
+            <span class="ev-price"><i class="fa-solid fa-ticket me-1"></i>$100 – $700 USD</span>
+            <a href="https://www.fifa.com" target="_blank" class="btn-ev">FIFA.com <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 ev-item reveal" data-cat="atletismo">
+        <div class="ev-card">
+          <div class="ev-header">
+            <div class="ev-date-box"><div class="ev-day">15</div><div class="ev-mon">MAR</div></div>
+            <div>
+              <div class="ev-htitle">Maratón Internacional de Tegucigalpa 2026</div>
+              <div class="ev-hloc"><i class="fa-solid fa-location-dot"></i>Tegucigalpa, Francisco Morazán</div>
+            </div>
+          </div>
+          <div class="ev-body">
+            <p class="ev-desc">La edición 2026 del maratón capitalino reunió a 6,800 corredores de 35 países, convirtiéndose en el evento de atletismo popular más grande de la historia hondureña.</p>
+            <div class="ev-tags">
+              <span class="ev-tag cat-atletismo"><i class="fa-solid fa-person-running me-1"></i>Atletismo</span>
+              <span class="ev-tag" style="background:rgba(0,200,100,.1);color:#00c864;border:1px solid rgba(0,200,100,.25);font-family:'Bebas Neue',sans-serif;font-size:.65rem;letter-spacing:2px;">Completado ✓</span>
+            </div>
+          </div>
+          <div class="ev-footer">
+            <span class="ev-price"><i class="fa-solid fa-check me-1" style="color:#00c864"></i>Evento finalizado</span>
+            <a href="#" class="btn-ev">Resultados <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 ev-item reveal" data-cat="internacional">
+        <div class="ev-card">
+          <div class="ev-header">
+            <div class="ev-date-box"><div class="ev-day">20</div><div class="ev-mon">JUL</div></div>
+            <div>
+              <div class="ev-htitle">Juegos Centroamericanos Universitarios 2026</div>
+              <div class="ev-hloc"><i class="fa-solid fa-location-dot"></i>Tegucigalpa y San Pedro Sula</div>
+            </div>
+          </div>
+          <div class="ev-body">
+            <p class="ev-desc">Honduras es sede por primera vez de estos juegos regionales. 2,400 atletas universitarios de 8 países compiten en 22 disciplinas durante 12 días de competencia.</p>
+            <div class="ev-tags">
+              <span class="ev-tag" style="background:rgba(100,180,255,.1);color:#80c8ff;border:1px solid rgba(100,180,255,.25);font-family:'Bebas Neue',sans-serif;font-size:.65rem;letter-spacing:2px;"><i class="fa-solid fa-graduation-cap me-1"></i>Universitario</span>
+              <span class="ev-tag" style="background:rgba(244,192,48,.12);color:var(--dorado);border:1px solid rgba(244,192,48,.25);font-family:'Bebas Neue',sans-serif;font-size:.65rem;letter-spacing:2px;"><i class="fa-solid fa-star me-1"></i>Honduras sede</span>
+            </div>
+          </div>
+          <div class="ev-footer">
+            <span class="ev-price"><i class="fa-solid fa-ticket me-1"></i>Entrada libre</span>
+            <a href="#" class="btn-ev">Ver detalles <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 ev-item reveal" data-cat="nacional">
+        <div class="ev-card">
+          <div class="ev-header">
+            <div class="ev-date-box"><div class="ev-day">10</div><div class="ev-mon">AGO</div></div>
+            <div>
+              <div class="ev-htitle">Reapertura Liga Nacional Honduras · Apertura 2026</div>
+              <div class="ev-hloc"><i class="fa-solid fa-location-dot"></i>Estadios nacionales, Honduras</div>
+            </div>
+          </div>
+          <div class="ev-body">
+            <p class="ev-desc">Tras la pausa mundialista, la Liga Nacional regresa con el Torneo Apertura 2026. Los aficionados podrán disfrutar del fútbol local con la adrenalina del Mundial todavía fresca.</p>
+            <div class="ev-tags">
+              <span class="ev-tag cat-futbol"><i class="fa-solid fa-futbol me-1"></i>Fútbol</span>
+              <span class="ev-tag" style="background:rgba(0,155,222,.15);color:var(--celeste);border:1px solid rgba(0,155,222,.3);font-family:'Bebas Neue',sans-serif;font-size:.65rem;letter-spacing:2px;">Liga Nacional</span>
+            </div>
+          </div>
+          <div class="ev-footer">
+            <span class="ev-price"><i class="fa-solid fa-ticket me-1"></i>L. 100 – 500</span>
+            <a href="#" class="btn-ev">Ver detalles <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 ev-item reveal" data-cat="atletismo">
+        <div class="ev-card">
+          <div class="ev-header">
+            <div class="ev-date-box"><div class="ev-day">05</div><div class="ev-mon">SEP</div></div>
+            <div>
+              <div class="ev-htitle">Campeonato Nacional de Natación 2026</div>
+              <div class="ev-hloc"><i class="fa-solid fa-location-dot"></i>Polideportivo España, Tegucigalpa</div>
+            </div>
+          </div>
+          <div class="ev-body">
+            <p class="ev-desc">Competencia oficial donde los nadadores hondureños buscan marcas clasificatorias para los Juegos Centroamericanos y del Caribe 2026 en Barranquilla.</p>
+            <div class="ev-tags">
+              <span class="ev-tag cat-natacion"><i class="fa-solid fa-person-swimming me-1"></i>Natación</span>
+              <span class="ev-tag" style="background:rgba(0,200,100,.1);color:#00c864;border:1px solid rgba(0,200,100,.25);font-family:'Bebas Neue',sans-serif;font-size:.65rem;letter-spacing:2px;">Entrada libre</span>
+            </div>
+          </div>
+          <div class="ev-footer">
+            <span class="ev-price"><i class="fa-solid fa-ticket me-1"></i>Entrada gratuita</span>
+            <a href="#" class="btn-ev">Ver detalles <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 ev-item reveal" data-cat="internacional">
+        <div class="ev-card">
+          <div class="ev-header">
+            <div class="ev-date-box"><div class="ev-day">28</div><div class="ev-mon">OCT</div></div>
+            <div>
+              <div class="ev-htitle">Juegos CAC Barranquilla 2026 · Honduras</div>
+              <div class="ev-hloc"><i class="fa-solid fa-location-dot"></i>Barranquilla, Colombia</div>
+            </div>
+          </div>
+          <div class="ev-body">
+            <p class="ev-desc">La delegación hondureña participa en los Juegos Centroamericanos y del Caribe de Barranquilla 2026, con medallas en atletismo, natación, taekwondo y béisbol.</p>
+            <div class="ev-tags">
+              <span class="ev-tag" style="background:rgba(120,60,200,.15);color:#b07fff;border:1px solid rgba(120,60,200,.3);font-family:'Bebas Neue',sans-serif;font-size:.65rem;letter-spacing:2px;"><i class="fa-solid fa-earth-americas me-1"></i>Juegos CAC</span>
+              <span class="ev-tag" style="background:rgba(244,192,48,.12);color:var(--dorado);border:1px solid rgba(244,192,48,.25);font-family:'Bebas Neue',sans-serif;font-size:.65rem;letter-spacing:2px;">Internacional</span>
+            </div>
+          </div>
+          <div class="ev-footer">
+            <span class="ev-price"><i class="fa-solid fa-globe me-1"></i>Evento internacional</span>
+            <a href="#" class="btn-ev">Ver detalles <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 ev-item reveal" data-cat="nacional">
+        <div class="ev-card">
+          <div class="ev-header">
+            <div class="ev-date-box"><div class="ev-day">15</div><div class="ev-mon">SEP</div></div>
+            <div>
+              <div class="ev-htitle">Copa Independencia 2026 — Béisbol Amateur</div>
+              <div class="ev-hloc"><i class="fa-solid fa-location-dot"></i>Estadio Sandy Sánchez, La Ceiba</div>
+            </div>
+          </div>
+          <div class="ev-body">
+            <p class="ev-desc">Edición especial en el año del bicentenario de la independencia de Honduras. Los mejores equipos amateurs del país compiten con orgullo catrachoColón.</p>
+            <div class="ev-tags">
+              <span class="ev-tag cat-beisbol"><i class="fa-solid fa-baseball me-1"></i>Béisbol</span>
+              <span class="ev-tag" style="background:rgba(244,192,48,.12);color:var(--dorado);border:1px solid rgba(244,192,48,.25);font-family:'Bebas Neue',sans-serif;font-size:.65rem;letter-spacing:2px;"><i class="fa-solid fa-flag me-1"></i>Fecha patria</span>
+            </div>
+          </div>
+          <div class="ev-footer">
+            <span class="ev-price"><i class="fa-solid fa-ticket me-1"></i>L. 50 – 150</span>
+            <a href="#" class="btn-ev">Ver detalles <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CALENDARIO + SEDES -->
+<section class="bg-gris-hn">
+  <div class="container-xl">
+    <div class="row g-5">
+      <div class="col-lg-5 reveal-l">
+        <span class="sec-label"><i class="fa-solid fa-calendar me-2"></i>Calendario</span>
+        <h2 class="sec-title">Junio 2026 · El mes del Mundial<span class="line"></span></h2>
+        <div class="cal-wrap">
+          <div class="cal-header">
+            <button class="cal-nav"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="cal-month">Junio 2026 🏆</div>
+            <button class="cal-nav"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+          <div class="cal-days-header">
+            <div class="cal-day-name">DO</div><div class="cal-day-name">LU</div>
+            <div class="cal-day-name">MA</div><div class="cal-day-name">MI</div>
+            <div class="cal-day-name">JU</div><div class="cal-day-name">VI</div>
+            <div class="cal-day-name">SA</div>
+          </div>
+          <div class="cal-grid">
+            <div class="cal-cell empty"></div>
+            <div class="cal-cell">1</div>
+            <div class="cal-cell today">2</div>
+            <div class="cal-cell">3</div>
+            <div class="cal-cell">4</div>
+            <div class="cal-cell">5</div>
+            <div class="cal-cell">6</div>
+            <div class="cal-cell">7</div>
+            <div class="cal-cell">8</div>
+            <div class="cal-cell">9</div>
+            <div class="cal-cell">10</div>
+            <div class="cal-cell">11</div>
+            <div class="cal-cell">12</div>
+            <div class="cal-cell has-event">13</div>
+            <div class="cal-cell">14</div>
+            <div class="cal-cell">15</div>
+            <div class="cal-cell mundial-day" title="Honduras vs Francia">16</div>
+            <div class="cal-cell">17</div>
+            <div class="cal-cell">18</div>
+            <div class="cal-cell">19</div>
+            <div class="cal-cell">20</div>
+            <div class="cal-cell mundial-day" title="Brasil vs Honduras">21</div>
+            <div class="cal-cell">22</div>
+            <div class="cal-cell">23</div>
+            <div class="cal-cell">24</div>
+            <div class="cal-cell mundial-day" title="Honduras vs Senegal">25</div>
+            <div class="cal-cell">26</div>
+            <div class="cal-cell">27</div>
+            <div class="cal-cell">28</div>
+            <div class="cal-cell">29</div>
+            <div class="cal-cell">30</div>
+          </div>
+          <div class="cal-legend">
+            <div class="cal-leg-item"><div class="cal-leg-dot" style="background:var(--celeste)"></div>Hoy</div>
+            <div class="cal-leg-item"><div class="cal-leg-dot" style="background:var(--dorado)"></div>Evento local</div>
+            <div class="cal-leg-item"><div class="cal-leg-dot" style="background:#ff4040"></div>Partido mundial</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal-r">
+        <span class="sec-label"><i class="fa-solid fa-building me-2"></i>Sedes de eventos</span>
+        <h2 class="sec-title">Estadios y recintos 2026<span class="line"></span></h2>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="sede-card">
+              <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&q=80" alt="Chelato Uclés" class="sede-img"/>
+              <div class="sede-body">
+                <div class="sede-name">Estadio Nacional Chelato Uclés</div>
+                <div class="sede-city"><i class="fa-solid fa-location-dot"></i>Tegucigalpa · 45,000 aficionados</div>
+                <p class="sede-desc">Coloso capitalino renovado en 2025. Sede principal de la Selección y eventos nacionales en el año mundialista.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="sede-card">
+              <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=600&q=80" alt="Estadio Olímpico" class="sede-img"/>
+              <div class="sede-body">
+                <div class="sede-name">Estadio Olímpico Metropolitano</div>
+                <div class="sede-city"><i class="fa-solid fa-location-dot"></i>San Pedro Sula · 35,000 aficionados</div>
+                <p class="sede-desc">El más moderno de Honduras. Sede de los Juegos Universitarios CAC 2026 y eventos internacionales.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="sede-card">
+              <img src="https://images.unsplash.com/photo-1560272564-c83b66b1ad12?w=600&q=80" alt="Polideportivo" class="sede-img"/>
+              <div class="sede-body">
+                <div class="sede-name">Polideportivo España</div>
+                <div class="sede-city"><i class="fa-solid fa-location-dot"></i>Tegucigalpa · Multiusos</div>
+                <p class="sede-desc">Sede del Campeonato de Natación 2026 y eventos de atletismo indoor de los Juegos Universitarios.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="sede-card">
+              <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600&q=80" alt="AT&T Stadium" class="sede-img"/>
+              <div class="sede-body">
+                <div class="sede-name">AT&T Stadium · Dallas</div>
+                <div class="sede-city"><i class="fa-solid fa-location-dot"></i>Texas, USA · Mundial 2026</div>
+                <p class="sede-desc">Aquí Honduras debuta ante Francia en el Mundial 2026. Capacidad para 100,000 espectadores.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="bg-dark-hn" style="padding:4rem 0;">
+  <div class="container-xl">
+    <div class="ig-wrap reveal" style="max-width:440px;margin:0 auto;">
+      <div class="ig-inner">
+        <i class="fa-brands fa-instagram" style="font-size:3rem;color:#e1306c;margin-bottom:.8rem;display:block;"></i>
+        <div class="ig-handle">@ale_ssandrovz</div>
+        <p class="ig-desc">Cobertura en vivo del Mundial 2026 y todos los eventos del deporte hondureño.</p>
+        <a href="https://www.instagram.com/ale_ssandrovz" target="_blank" class="btn-ig">
+          <i class="fa-brands fa-instagram"></i>&nbsp;Seguir en Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container-xl">
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-brand">HN<span>DEPORTE</span></div>
+        <p class="footer-desc">Portal dedicado al deporte hondureño. Cobertura total del año mundialista 2026.</p>
+        <div class="mt-3 d-flex gap-3">
+          <a href="https://www.instagram.com/ale_ssandrovz" target="_blank" style="color:var(--celeste);font-size:1.3rem;"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.facebook.com" target="_blank" style="color:var(--celeste);font-size:1.3rem;"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://www.twitter.com" target="_blank" style="color:var(--celeste);font-size:1.3rem;"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.youtube.com" target="_blank" style="color:var(--celeste);font-size:1.3rem;"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-heading"><i class="fa-solid fa-sitemap me-2"></i>Páginas del sitio</div>
+        <a href="index.html" class="footer-link"><i class="fa-solid fa-house"></i>Inicio</a>
+        <a href="futbol.html" class="footer-link"><i class="fa-solid fa-futbol"></i>Fútbol</a>
+        <a href="otros-deportes.html" class="footer-link"><i class="fa-solid fa-medal"></i>Otros Deportes</a>
+        <a href="noticias.html" class="footer-link"><i class="fa-solid fa-newspaper"></i>Noticias</a>
+        <a href="evento.html" class="footer-link"><i class="fa-solid fa-calendar-days"></i>Eventos</a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-heading"><i class="fa-solid fa-globe me-2"></i>Páginas oficiales</div>
+        <a href="https://www.fenafuth.com" target="_blank" class="footer-link"><i class="fa-solid fa-futbol"></i>FENAFUTH</a>
+        <a href="https://www.coh.org.hn" target="_blank" class="footer-link"><i class="fa-solid fa-medal"></i>Comité Olímpico Honduras</a>
+        <a href="https://www.concacaf.com" target="_blank" class="footer-link"><i class="fa-solid fa-earth-americas"></i>CONCACAF</a>
+        <a href="https://www.olympics.com" target="_blank" class="footer-link"><i class="fa-solid fa-ring"></i>Comité Olímpico Internacional</a>
+        <a href="https://www.fifa.com" target="_blank" class="footer-link"><i class="fa-solid fa-trophy"></i>FIFA · Mundial 2026</a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-heading"><i class="fa-solid fa-link me-2"></i>Recursos deportivos</div>
+        <a href="https://www.worldathletics.org" target="_blank" class="footer-link"><i class="fa-solid fa-person-running"></i>World Athletics</a>
+        <a href="https://www.fiba.basketball" target="_blank" class="footer-link"><i class="fa-solid fa-basketball"></i>FIBA Basketball</a>
+        <a href="https://www.mlb.com" target="_blank" class="footer-link"><i class="fa-solid fa-baseball"></i>Major League Baseball</a>
+        <a href="https://www.worldaquatics.com" target="_blank" class="footer-link"><i class="fa-solid fa-person-swimming"></i>World Aquatics</a>
+        <a href="https://www.wkf.net" target="_blank" class="footer-link"><i class="fa-solid fa-hand-fist"></i>World Karate Federation</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 HNDEPORTE ·&nbsp; Honduras 🇭🇳 · Año Mundialista
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // COUNTDOWN → Honduras vs Francia, 16 jun 2026 19:00 HN (UTC-6)
+  const matchDate = new Date('2026-06-17T01:00:00Z');
+  function updateCD() {
+    const diff = matchDate - new Date();
+    if (diff <= 0) {
+      document.querySelectorAll('.cd-num').forEach(el => el.textContent = '00');
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent  = String(d).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent  = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent  = String(s).padStart(2,'0');
+  }
+  updateCD(); setInterval(updateCD, 1000);
+
+  // FILTRO
+  function filterEv(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.querySelectorAll('.ev-item').forEach(item => {
+      const show = cat === 'all' || item.dataset.cat === cat;
+      item.style.transition = 'opacity .35s, transform .35s';
+      if (show) { item.style.opacity='1'; item.style.transform='scale(1)'; item.style.display=''; }
+      else { item.style.opacity='0'; item.style.transform='scale(.95)'; setTimeout(()=>{ if(cat!=='all' && item.dataset.cat!==cat) item.style.display='none'; },340); }
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Honduras Deporte — Fútbol</title>
+  <link rel="icon" href="Logo.jpg"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- NAVBAR -->
+<nav id="mainNav" class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="fa-solid fa-flag me-2" style="color:var(--celeste)"></i>HN<span>DEPORTE</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html" data-page="index.html"><i class="fa-solid fa-house me-1"></i>Inicio</a></li>
+        <li class="nav-item"><a class="nav-link active-page" href="futbol.html" data-page="futbol.html"><i class="fa-solid fa-futbol me-1"></i>Fútbol</a></li>
+        <li class="nav-item"><a class="nav-link" href="otros-deportes.html" data-page="otros-deportes.html"><i class="fa-solid fa-medal me-1"></i>Otros Deportes</a></li>
+        <li class="nav-item"><a class="nav-link" href="noticias.html" data-page="noticias.html"><i class="fa-solid fa-newspaper me-1"></i>Noticias</a></li>
+        <li class="nav-item"><a class="nav-link" href="evento.html" data-page="evento.html"><i class="fa-solid fa-calendar-days me-1"></i>Eventos</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="hero-bg-img" style="background-image:url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1600&q=80');"></div>
+  <div class="hero-gradient"></div>
+  <div class="container hero-content">
+    <span class="hero-eyebrow"><i class="fa-solid fa-futbol me-2"></i>Deporte Rey · Honduras</span>
+    <h1 class="hero-title">EL <span class="hl">FÚTBOL</span><br>CATRACHO</h1>
+    <p class="hero-sub">La selección, los clubes, los ídolos y los estadios que hicieron historia.</p>
+    <div class="hero-line"></div>
+    <div class="mt-4 d-flex flex-wrap gap-3">
+      <a href="#seleccion" class="btn-hn"><i class="fa-solid fa-shirt me-2"></i>La Selección</a>
+      <a href="#estadios" class="btn-hn blue"><i class="fa-solid fa-landmark me-2"></i>Estadios</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section style="background:#050c1c;padding:3rem 0;">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-6 col-md-3 rv"><div class="stat-box"><span class="stat-num" data-count="3" data-sfx="">0</span><span class="stat-lbl"><i class="fa-solid fa-earth-americas me-1" style="color:var(--celeste)"></i>Mundiales</span></div></div>
+      <div class="col-6 col-md-3 rv"><div class="stat-box"><span class="stat-num" data-count="18" data-sfx="">0</span><span class="stat-lbl"><i class="fa-solid fa-trophy me-1" style="color:var(--celeste)"></i>Ligas nacionales</span></div></div>
+      <div class="col-6 col-md-3 rv"><div class="stat-box"><span class="stat-num" data-count="1948" data-sfx="">0</span><span class="stat-lbl"><i class="fa-solid fa-calendar me-1" style="color:var(--celeste)"></i>Fundación FENAFUTH</span></div></div>
+      <div class="col-6 col-md-3 rv"><div class="stat-box"><span class="stat-num" data-count="10" data-sfx="">0</span><span class="stat-lbl"><i class="fa-solid fa-users me-1" style="color:var(--celeste)"></i>Equipos Liga Nacional</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SELECCIÓN -->
+<section id="seleccion" style="background:var(--gris1);">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 rvl">
+        <span class="sec-eyebrow"><i class="fa-solid fa-shirt me-2"></i>La Bicolor</span>
+        <h2 class="sec-title">La Selección Nacional</h2>
+        <div class="sec-line"></div>
+        <p class="sec-body">La Selección de Honduras, conocida como "La Bicolor" o "Los Catrachos", ha sido la embajadora deportiva más reconocida del país a nivel internacional. Su debut en la Copa del Mundo en España 1982 marcó un antes y un después en la historia del fútbol centroamericano.</p>
+        <p class="sec-body mt-3">Honduras ha participado en tres Copas del Mundo (1982, 2010 y 2014), logrando un récord histórico de puntos en Brasil 2014. También ha brillado en la Copa Oro de la CONCACAF y en los Juegos Olímpicos, donde la Sub-23 alcanzó la medalla de plata en Atenas 2004.</p>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <span class="badge-hn"><i class="fa-solid fa-earth-americas me-1"></i>Mundial 1982</span>
+          <span class="badge-hn"><i class="fa-solid fa-earth-americas me-1"></i>Mundial 2010</span>
+          <span class="badge-hn"><i class="fa-solid fa-earth-americas me-1"></i>Mundial 2014</span>
+          <span class="badge-hn gold"><i class="fa-solid fa-medal me-1"></i>Plata Atenas 2004</span>
+        </div>
+      </div>
+      <div class="col-lg-6 rvr">
+        <img src="https://images.unsplash.com/photo-1540747913346-19212a4b423e?w=800&q=80" alt="Fútbol Honduras" style="border-radius:12px;border:1px solid rgba(0,155,222,.2);width:100%;"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLUBES -->
+<section style="background:var(--oscuro);">
+  <div class="container">
+    <div class="text-center mb-5 rv">
+      <span class="sec-eyebrow"><i class="fa-solid fa-shield-halved me-2"></i>Liga Nacional</span>
+      <h2 class="sec-title">Clubes Históricos</h2>
+      <div class="sec-line mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 rv">
+        <div class="hn-card text-center">
+          <i class="fa-solid fa-shield-halved c-icon d-block mx-auto" style="color:#00a651;"></i>
+          <div class="c-title">Club Deportivo Motagua</div>
+          <p class="c-body">El club más ganador de Honduras. Fundado en 1928, cuenta con más de 18 campeonatos nacionales y múltiples participaciones en la CONCACAF League.</p>
+          <span class="badge-hn green mt-2"><i class="fa-solid fa-trophy me-1"></i>18+ títulos</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 rv">
+        <div class="hn-card text-center">
+          <i class="fa-solid fa-shield-halved c-icon d-block mx-auto" style="color:#ff0000;"></i>
+          <div class="c-title">Club Olimpia</div>
+          <p class="c-body">Rival eterno de Motagua. Fundado en 1912, es uno de los clubes más populares del país y ha representado a Honduras en torneos internacionales.</p>
+          <span class="badge-hn mt-2"><i class="fa-solid fa-users me-1"></i>+ de 100 años</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 rv">
+        <div class="hn-card text-center">
+          <i class="fa-solid fa-shield-halved c-icon d-block mx-auto" style="color:#ffcc00;"></i>
+          <div class="c-title">Real España</div>
+          <p class="c-body">El grande del norte, ubicado en San Pedro Sula. Fundado en 1929, es uno de los equipos con más afición en el país.</p>
+          <span class="badge-hn gold mt-2"><i class="fa-solid fa-star me-1"></i>San Pedro Sula</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 rv">
+        <div class="hn-card text-center">
+          <i class="fa-solid fa-shield-halved c-icon d-block mx-auto" style="color:#009bde;"></i>
+          <div class="c-title">Marathón</div>
+          <p class="c-body">Orgullo de San Pedro Sula, con una fanaticada apasionada. Ha tenido participaciones importantes en torneos de CONCACAF.</p>
+          <span class="badge-hn mt-2"><i class="fa-solid fa-heart me-1"></i>La Máquina Verde</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÍDOLOS -->
+<section style="background:var(--gris1);">
+  <div class="container">
+    <div class="text-center mb-5 rv">
+      <span class="sec-eyebrow"><i class="fa-solid fa-star me-2"></i>Leyendas</span>
+      <h2 class="sec-title">Ídolos del Fútbol Hondureño</h2>
+      <div class="sec-line mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 rv"><div class="ath-card"><div class="ath-avatar">DS</div><div class="ath-name">David Suazo</div><div class="ath-role"><i class="fa-solid fa-location-dot me-1"></i>Cagliari · Inter de Milán</div><p class="ath-bio">Considerado el mejor futbolista hondureño de la historia. Goleador nato en la Serie A italiana durante más de una década.</p></div></div>
+      <div class="col-sm-6 col-lg-3 rv"><div class="ath-card"><div class="ath-avatar">CP</div><div class="ath-name">Carlos Pavón</div><div class="ath-role"><i class="fa-solid fa-location-dot me-1"></i>Máximo goleador Selección</div><p class="ath-bio">El máximo anotador de la historia de la Selección Nacional. Ídolo de las generaciones de los años 2000 con su potencia y gol.</p></div></div>
+      <div class="col-sm-6 col-lg-3 rv"><div class="ath-card"><div class="ath-avatar">NM</div><div class="ath-name">Noel Valladares</div><div class="ath-role"><i class="fa-solid fa-location-dot me-1"></i>Portero histórico</div><p class="ath-bio">El portero más emblemático del fútbol hondureño. Fue el capitán de la selección en los mundiales de 2010 y 2014.</p></div></div>
+      <div class="col-sm-6 col-lg-3 rv"><div class="ath-card"><div class="ath-avatar">WT</div><div class="ath-name">Wilson Palacios</div><div class="ath-role"><i class="fa-solid fa-location-dot me-1"></i>Premier League</div><p class="ath-bio">Mediocampista que brilló en la Premier League inglesa con el Tottenham Hotspur, uno de los más exitosos en el extranjero.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTADIOS -->
+<section id="estadios" style="background:var(--oscuro);">
+  <div class="container">
+    <div class="text-center mb-5 rv">
+      <span class="sec-eyebrow"><i class="fa-solid fa-landmark me-2"></i>Escenarios</span>
+      <h2 class="sec-title">Estadios Emblemáticos</h2>
+      <div class="sec-line mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 rv">
+        <div class="venue-card">
+          <img src="https://tse4.mm.bing.net/th/id/OIP.ujDVCjLxMV62yFaS3MzE-gHaD3?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Estadio Olímpico" class="venue-img"/>
+          <div class="venue-overlay">
+            <span class="venue-cap"><i class="fa-solid fa-users me-1"></i>Capacidad: 35,000</span>
+            <div class="venue-name">Estadio Olímpico Metropolitano</div>
+            <p style="color:rgba(240,244,250,.55);font-size:.82rem;margin-top:.3rem;"><i class="fa-solid fa-location-dot me-1" style="color:var(--dorado)"></i>San Pedro Sula, Cortés</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 rv">
+        <div class="venue-card">
+          <img src="https://tse2.mm.bing.net/th/id/OIP.MH8qKx6PRyOY7W9sH5XpDQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Estadio Nacional" class="venue-img"/>
+          <div class="venue-overlay">
+            <span class="venue-cap"><i class="fa-solid fa-users me-1"></i>Capacidad: 45,000</span>
+            <div class="venue-name">Estadio Nacional Chelato Uclés</div>
+            <p style="color:rgba(240,244,250,.55);font-size:.82rem;margin-top:.3rem;"><i class="fa-solid fa-location-dot me-1" style="color:var(--dorado)"></i>Tegucigalpa, Francisco Morazán</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BARRAS CALIDAD -->
+<section style="background:var(--gris1);">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5 rvl">
+        <span class="sec-eyebrow"><i class="fa-solid fa-chart-line me-2"></i>Nivel deportivo</span>
+        <h2 class="sec-title">Honduras en el fútbol mundial</h2>
+        <div class="sec-line"></div>
+        <p class="sec-body">Honduras ha demostrado un crecimiento sostenido en el fútbol regional e internacional, consolidándose como una de las potencias de la CONCACAF.</p>
+      </div>
+      <div class="col-lg-7 rvr">
+        <div class="prog-bar"><label><span><i class="fa-solid fa-futbol me-2" style="color:var(--celeste)"></i>Rendimiento en CONCACAF</span><span style="color:var(--dorado)">82%</span></label><div class="prog-track"><div class="prog-fill" data-w="82%"></div></div></div>
+        <div class="prog-bar"><label><span><i class="fa-solid fa-earth-americas me-2" style="color:var(--celeste)"></i>Presencia en torneos mundiales</span><span style="color:var(--dorado)">70%</span></label><div class="prog-track"><div class="prog-fill" data-w="70%"></div></div></div>
+        <div class="prog-bar"><label><span><i class="fa-solid fa-user-tie me-2" style="color:var(--celeste)"></i>Jugadores en el extranjero</span><span style="color:var(--dorado)">65%</span></label><div class="prog-track"><div class="prog-fill" data-w="65%"></div></div></div>
+        <div class="prog-bar"><label><span><i class="fa-solid fa-people-group me-2" style="color:var(--celeste)"></i>Popularidad nacional</span><span style="color:var(--dorado)">98%</span></label><div class="prog-track"><div class="prog-fill" data-w="98%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container py-5">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand mb-3"><i class="fa-solid fa-flag me-2"></i>HN<span>DEPORTE</span></div>
+        <p class="footer-about">Portal dedicado a la historia, cultura y actualidad del deporte hondureño.</p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="https://www.instagram.com/ale_ssandrovz" target="_blank" style="color:var(--celeste);font-size:1.3rem;"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.facebook.com/fenafuth" target="_blank" style="color:var(--celeste);font-size:1.3rem;"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://twitter.com/fenafuth" target="_blank" style="color:var(--celeste);font-size:1.3rem;"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.youtube.com/@FENAFUTH" target="_blank" style="color:var(--celeste);font-size:1.3rem;"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Páginas</div>
+        <a href="index.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i>Inicio</a>
+        <a href="futbol.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i>Fútbol</a>
+        <a href="otros-deportes.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i>Otros Deportes</a>
+        <a href="noticias.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i>Noticias</a>
+        <a href="evento.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i>Eventos</a>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="footer-heading">Páginas Oficiales</div>
+        <a href="https://www.fenafuth.com" target="_blank" class="footer-link"><i class="fa-solid fa-futbol"></i>FENAFUTH</a>
+        <a href="https://www.conh.hn" target="_blank" class="footer-link"><i class="fa-solid fa-medal"></i>CONH — Comité Olímpico HN</a>
+        <a href="https://www.concacaf.com" target="_blank" class="footer-link"><i class="fa-solid fa-earth-americas"></i>CONCACAF</a>
+        <a href="https://www.fifa.com/es/member-associations/association/HON" target="_blank" class="footer-link"><i class="fa-solid fa-globe"></i>FIFA — Honduras</a>
+        <a href="https://www.olympic.org" target="_blank" class="footer-link"><i class="fa-solid fa-circle-dot"></i>Comité Olímpico Internacional</a>
+      </div>
+      <div class="col-lg-3">
+        <div class="footer-heading">Recursos Deportivos</div>
+        <a href="https://www.mlb.com" target="_blank" class="footer-link"><i class="fa-solid fa-baseball"></i>MLB — Grandes Ligas</a>
+        <a href="https://www.worldathletics.org" target="_blank" class="footer-link"><i class="fa-solid fa-person-running"></i>World Athletics</a>
+        <a href="https://www.fiba.basketball" target="_blank" class="footer-link"><i class="fa-solid fa-basketball"></i>FIBA — Baloncesto</a>
+        <a href="https://www.worldaquatics.com" target="_blank" class="footer-link"><i class="fa-solid fa-person-swimming"></i>World Aquatics</a>
+        <a href="https://www.wtf.org" target="_blank" class="footer-link"><i class="fa-solid fa-hand-fist"></i>World Taekwondo</a>
+      </div>
+    </div>
+  </div>
+  <hr class="hn-divider"/>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 HNDeporte ·Honduras</p>
+  </div>
+</footer>
+
+<button id="scrollTop" title="Subir"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

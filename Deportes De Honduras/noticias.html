@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="description" content="Noticias del deporte hondureño 2026 — fútbol, atletismo, béisbol y más."/>
+  <title>Honduras Deporte | Noticias 2026</title>
+  <link rel="icon" href="Logo.jpg"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+  <link href="css/style.css" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="navbar navbar-expand-lg px-3">
+  <div class="container-xl">
+    <a class="navbar-brand" href="index.html"><i class="fa-solid fa-flag me-2" style="color:var(--celeste)"></i>HN<span>DEPORTE</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto gap-1 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house fa-sm me-1"></i>Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="futbol.html"><i class="fa-solid fa-futbol fa-sm me-1"></i>Fútbol</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="otros-deportes.html" role="button" data-bs-toggle="dropdown">
+            <i class="fa-solid fa-medal fa-sm me-1"></i>Otros Deportes
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="otros-deportes.html#atletismo"><i class="fa-solid fa-person-running me-2"></i>Atletismo</a></li>
+            <li><a class="dropdown-item" href="otros-deportes.html#beisbol"><i class="fa-solid fa-baseball me-2"></i>Béisbol</a></li>
+            <li><a class="dropdown-item" href="otros-deportes.html#natacion"><i class="fa-solid fa-person-swimming me-2"></i>Natación</a></li>
+            <li><a class="dropdown-item" href="otros-deportes.html#baloncesto"><i class="fa-solid fa-basketball me-2"></i>Baloncesto</a></li>
+            <li><hr class="dropdown-divider"/></li>
+            <li><a class="dropdown-item" href="otros-deportes.html"><i class="fa-solid fa-ellipsis me-2"></i>Ver todos</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link active" href="noticias.html"><i class="fa-solid fa-newspaper fa-sm me-1"></i>Noticias</a></li>
+        <li class="nav-item"><a class="nav-link" href="evento.html"><i class="fa-solid fa-calendar-days fa-sm me-1"></i>Eventos</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero" style="padding-top:100px;padding-bottom:3rem;min-height:38vh;">
+  <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1600&q=80');"></div>
+  <div class="page-hero-grad"></div>
+  <div class="container-xl page-hero-content">
+    <span class="page-eyebrow"><i class="fa-solid fa-newspaper me-2"></i>Portal informativo · 2026</span>
+    <h1 class="page-title">ÚLTIMAS <span class="c">NOTICIAS</span></h1>
+    <p class="page-desc">Todo lo que pasa en el deporte hondureño durante el año mundialista 2026: resultados, fichajes, logros y la gloria de Honduras en el mundo.</p>
+  </div>
+</header>
+
+<section class="bg-gris-hn" style="padding:1.8rem 0;">
+  <div class="container-xl">
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+      <span style="font-family:'Bebas Neue',sans-serif;letter-spacing:2px;font-size:.8rem;color:var(--texto);margin-right:.5rem;"><i class="fa-solid fa-filter me-1"></i>Filtrar:</span>
+      <button class="filter-btn active" onclick="filterNews('all',this)">Todas</button>
+      <button class="filter-btn" onclick="filterNews('mundial',this)"><i class="fa-solid fa-trophy me-1"></i>Mundial 2026</button>
+      <button class="filter-btn" onclick="filterNews('futbol',this)"><i class="fa-solid fa-futbol me-1"></i>Fútbol</button>
+      <button class="filter-btn" onclick="filterNews('atletismo',this)"><i class="fa-solid fa-person-running me-1"></i>Atletismo</button>
+      <button class="filter-btn" onclick="filterNews('beisbol',this)"><i class="fa-solid fa-baseball me-1"></i>Béisbol</button>
+      <button class="filter-btn" onclick="filterNews('natacion',this)"><i class="fa-solid fa-person-swimming me-1"></i>Natación</button>
+      <button class="filter-btn" onclick="filterNews('general',this)"><i class="fa-solid fa-star me-1"></i>General</button>
+    </div>
+  </div>
+</section>
+
+<section class="bg-dark-hn">
+  <div class="container-xl">
+    <div class="row g-4">
+
+      
+      <div class="col-lg-8">
+
+        <!-- BANNER MUNDIAL -->
+        <div class="mundial-banner reveal mb-4">
+          <div class="mundial-icon">🏆</div>
+          <div>
+            <div class="mundial-text-title"><i class="fa-solid fa-fire me-1"></i>Copa Mundial FIFA 2026 · USA · Canadá · México</div>
+            <div class="mundial-text-sub">Honduras debuta en el Mundial 2026 tras 44 años de ausencia. La «H» regresa al escenario más grande del fútbol mundial con una nueva generación de campeones catrachos.</div>
+          </div>
+        </div>
+
+        <!-- DESTACADA -->
+        <div class="mb-4 reveal news-item" data-cat="mundial">
+          <div class="featured-card">
+            <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?w=1200&q=80" alt="Honduras Mundial 2026" class="featured-img"/>
+            <div class="featured-over">
+              <div class="featured-label"><i class="fa-solid fa-fire"></i>DESTACADA · MUNDIAL 2026</div>
+              <h2 class="featured-title">¡HISTÓRICO! Honduras clasifica al Mundial 2026 y rompe 44 años de espera con triunfo épico ante México</h2>
+              <div class="featured-meta">
+                <span><i class="fa-regular fa-calendar me-1"></i>18 marzo 2026</span>
+                <span><i class="fa-regular fa-clock me-1"></i>6 min de lectura</span>
+                <span><i class="fa-solid fa-eye me-1"></i>98,400 vistas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4" id="news-grid">
+
+          <div class="col-md-6 reveal news-item" data-cat="mundial">
+            <div class="news-card">
+              <img src="https://images.unsplash.com/photo-1551854838-212c50b4c184?w=600&q=80" alt="Honduras Mundial" class="news-img"/>
+              <div class="news-body">
+                <span class="news-cat cat-mundial"><i class="fa-solid fa-trophy"></i>Mundial 2026</span>
+                <h3 class="news-title">Honduras enfrentará a Brasil, Francia y Senegal en la fase de grupos del Mundial 2026</h3>
+                <p class="news-excerpt">El sorteo realizado en Miami definió el grupo más exigente para la Selección Nacional. La H tendrá el reto de su vida ante las potencias mundiales del balón.</p>
+                <div class="news-footer">
+                  <span><i class="fa-regular fa-calendar me-1"></i>5 abril 2026</span>
+                  <a href="#" class="read-more">Leer más <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 reveal news-item" data-cat="beisbol">
+            <div class="news-card">
+              <img src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?w=600&q=80" alt="Mauricio Dubón 2026" class="news-img"/>
+              <div class="news-body">
+                <span class="news-cat cat-beisbol"><i class="fa-solid fa-baseball"></i>Béisbol · MLB 2026</span>
+                <h3 class="news-title">Mauricio Dubón firma extensión de contrato por 3 años con los Houston Astros y se convierte en referente de Honduras en MLB</h3>
+                <p class="news-excerpt">El pelotero sampedrano asegura su futuro en las Grandes Ligas con un acuerdo millonario, consolidándose como el mejor beisbolista hondureño de la historia.</p>
+                <div class="news-footer">
+                  <span><i class="fa-regular fa-calendar me-1"></i>12 febrero 2026</span>
+                  <a href="#" class="read-more">Leer más <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 reveal news-item" data-cat="atletismo">
+            <div class="news-card">
+              <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" alt="Atletismo Honduras 2026" class="news-img"/>
+              <div class="news-body">
+                <span class="news-cat cat-atletismo"><i class="fa-solid fa-person-running"></i>Atletismo · 2026</span>
+                <h3 class="news-title">Hondureños logran 5 medallas en el Campeonato Centroamericano de Atletismo celebrado en San José, Costa Rica</h3>
+                <p class="news-excerpt">La delegación catrachaCatracha obtiene 2 oros, 2 platas y 1 bronce en pista y campo, su mejor actuación histórica en un campeonato regional de atletismo.</p>
+                <div class="news-footer">
+                  <span><i class="fa-regular fa-calendar me-1"></i>8 enero 2026</span>
+                  <a href="#" class="read-more">Leer más <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 reveal news-item" data-cat="natacion">
+            <div class="news-card">
+              <img src="https://images.unsplash.com/photo-1560272564-c83b66b1ad12?w=600&q=80" alt="Kevin Mejía 2026" class="news-img"/>
+              <div class="news-body">
+                <span class="news-cat cat-natacion"><i class="fa-solid fa-person-swimming"></i>Natación · 2026</span>
+                <h3 class="news-title">Kevin Mejía clasifica a los Juegos Centroamericanos y del Caribe 2026 con nuevo récord nacional en los 200 metros libres</h3>
+                <p class="news-excerpt">El nadador hondureño se supera una vez más y llega al año de los Juegos con su mejor forma física, siendo candidato a medalla en su especialidad.</p>
+                <div class="news-footer">
+                  <span><i class="fa-regular fa-calendar me-1"></i>20 enero 2026</span>
+                  <a href="#" class="read-more">Leer más <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 reveal news-item" data-cat="futbol">
+            <div class="news-card">
+              <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&q=80" alt="Liga Nacional 2026" class="news-img"/>
+              <div class="news-body">
+                <span class="news-cat cat-futbol"><i class="fa-solid fa-futbol"></i>Fútbol · Liga Nacional</span>
+                <h3 class="news-title">La Liga Nacional de Honduras suspende temporalmente el Torneo Apertura 2026 por el Mundial y lo reactiva en agosto</h3>
+                <p class="news-excerpt">La FENAFUTH y los clubes acordaron pausar la competencia local durante el mes mundialista para que toda Honduras se enfoque en apoyar a la Selección.</p>
+                <div class="news-footer">
+                  <span><i class="fa-regular fa-calendar me-1"></i>3 mayo 2026</span>
+                  <a href="#" class="read-more">Leer más <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 reveal news-item" data-cat="mundial">
+            <div class="news-card">
+              <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=600&q=80" alt="Afición Honduras 2026" class="news-img"/>
+              <div class="news-body">
+                <span class="news-cat cat-mundial"><i class="fa-solid fa-trophy"></i>Mundial 2026</span>
+                <h3 class="news-title">Más de 12,000 aficionados hondureños viajan a Estados Unidos para apoyar a la Selección en el Mundial 2026</h3>
+                <p class="news-excerpt">La marea azul catrachaCatracha se toma los estadios estadounidenses en la mayor migración de afición hondureña para un evento deportivo en la historia del país.</p>
+                <div class="news-footer">
+                  <span><i class="fa-regular fa-calendar me-1"></i>10 mayo 2026</span>
+                  <a href="#" class="read-more">Leer más <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 reveal news-item" data-cat="general">
+            <div class="news-card">
+              <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&q=80" alt="Comité Olímpico Honduras 2026" class="news-img"/>
+              <div class="news-body">
+                <span class="news-cat cat-general"><i class="fa-solid fa-star"></i>General · 2026</span>
+                <h3 class="news-title">El Comité Olímpico Hondureño duplica el presupuesto deportivo 2026 para preparar atletas de cara a Los Ángeles 2028</h3>
+                <p class="news-excerpt">Con miras a los Juegos Olímpicos de Los Ángeles 2028, el COH lanza el plan «Honduras Olímpica» con becas, entrenadores extranjeros y centros de alto rendimiento.</p>
+                <div class="news-footer">
+                  <span><i class="fa-regular fa-calendar me-1"></i>15 febrero 2026</span>
+                  <a href="#" class="read-more">Leer más <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 reveal news-item" data-cat="general">
+            <div class="news-card">
+              <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600&q=80" alt="Juegos Universitarios 2026" class="news-img"/>
+              <div class="news-body">
+                <span class="news-cat cat-general"><i class="fa-solid fa-graduation-cap"></i>General · 2026</span>
+                <h3 class="news-title">Honduras debuta como sede de los Juegos Deportivos Centroamericanos Universitarios 2026 con récord de participación</h3>
+                <p class="news-excerpt">Tegucigalpa y San Pedro Sula acogen a 2,400 atletas de 8 países centroamericanos en la primera edición de estos juegos celebrada en Honduras.</p>
+                <div class="news-footer">
+                  <span><i class="fa-regular fa-calendar me-1"></i>28 marzo 2026</span>
+                  <a href="#" class="read-more">Leer más <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /news-grid -->
+
+        <!-- PAGINACIÓN -->
+        <div class="d-flex justify-content-center mt-5 reveal">
+          <nav>
+            <ul class="pagination" style="gap:.4rem;">
+              <li class="page-item"><a class="page-link" href="#" style="background:var(--gris);border-color:rgba(0,155,222,.2);color:var(--celeste);border-radius:4px;font-family:'Bebas Neue',sans-serif;"><i class="fa-solid fa-chevron-left"></i></a></li>
+              <li class="page-item active"><a class="page-link" href="#" style="background:var(--celeste);border-color:var(--celeste);color:var(--oscuro);border-radius:4px;font-family:'Bebas Neue',sans-serif;">1</a></li>
+              <li class="page-item"><a class="page-link" href="#" style="background:var(--gris);border-color:rgba(0,155,222,.2);color:var(--celeste);border-radius:4px;font-family:'Bebas Neue',sans-serif;">2</a></li>
+              <li class="page-item"><a class="page-link" href="#" style="background:var(--gris);border-color:rgba(0,155,222,.2);color:var(--celeste);border-radius:4px;font-family:'Bebas Neue',sans-serif;">3</a></li>
+              <li class="page-item"><a class="page-link" href="#" style="background:var(--gris);border-color:rgba(0,155,222,.2);color:var(--celeste);border-radius:4px;font-family:'Bebas Neue',sans-serif;"><i class="fa-solid fa-chevron-right"></i></a></li>
+            </ul>
+          </nav>
+        </div>
+
+      </div><!-- /col noticias -->
+
+      <!-- SIDEBAR -->
+      <div class="col-lg-4">
+
+        <div class="sidebar-box reveal-r">
+          <div class="sidebar-title"><i class="fa-solid fa-magnifying-glass"></i>Buscar noticias</div>
+          <div class="input-group">
+            <input type="text" class="nl-input" placeholder="Buscar en 2026..." style="border-radius:4px 0 0 4px;margin-bottom:0;"/>
+            <button class="btn-primary-hn" style="border-radius:0 4px 4px 0;padding:.7rem 1.2rem;"><i class="fa-solid fa-search"></i></button>
+          </div>
+        </div>
+
+        <div class="sidebar-box reveal-r">
+          <div class="sidebar-title"><i class="fa-solid fa-fire"></i>Lo más leído en 2026</div>
+          <div class="trending-item">
+            <div class="trend-num">01</div>
+            <div>
+              <div class="trend-title"><a href="#">Honduras clasifica al Mundial 2026 tras 44 años de espera</a></div>
+              <div class="trend-meta"><i class="fa-solid fa-eye me-1"></i>98,400 vistas</div>
+            </div>
+          </div>
+          <div class="trending-item">
+            <div class="trend-num">02</div>
+            <div>
+              <div class="trend-title"><a href="#">El sorteo del Mundial: Honduras vs Brasil, Francia y Senegal</a></div>
+              <div class="trend-meta"><i class="fa-solid fa-eye me-1"></i>72,150 vistas</div>
+            </div>
+          </div>
+          <div class="trending-item">
+            <div class="trend-num">03</div>
+            <div>
+              <div class="trend-title"><a href="#">Dubón firma 3 años más con los Astros de Houston</a></div>
+              <div class="trend-meta"><i class="fa-solid fa-eye me-1"></i>45,800 vistas</div>
+            </div>
+          </div>
+          <div class="trending-item">
+            <div class="trend-num">04</div>
+            <div>
+              <div class="trend-title"><a href="#">12,000 aficionados hondureños viajan al Mundial 2026</a></div>
+              <div class="trend-meta"><i class="fa-solid fa-eye me-1"></i>38,220 vistas</div>
+            </div>
+          </div>
+          <div class="trending-item">
+            <div class="trend-num">05</div>
+            <div>
+              <div class="trend-title"><a href="#">Kevin Mejía bate su récord y clasifica a los Juegos CAC 2026</a></div>
+              <div class="trend-meta"><i class="fa-solid fa-eye me-1"></i>21,640 vistas</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-box reveal-r">
+          <div class="sidebar-title"><i class="fa-solid fa-tags"></i>Categorías</div>
+          <div class="d-flex flex-column gap-2">
+            <a href="#" onclick="filterNews('mundial',null)" class="d-flex justify-content-between align-items-center text-decoration-none" style="color:var(--texto);padding:.5rem .7rem;border-radius:6px;background:rgba(255,100,0,.06);border:1px solid rgba(255,100,0,.2);transition:all .25s;">
+              <span><i class="fa-solid fa-trophy me-2" style="color:#ff8040"></i>Mundial 2026</span>
+              <span class="badge" style="background:rgba(255,100,0,.2);color:#ff8040;">3</span>
+            </a>
+            <a href="#" onclick="filterNews('futbol',null)" class="d-flex justify-content-between align-items-center text-decoration-none" style="color:var(--texto);padding:.5rem .7rem;border-radius:6px;background:rgba(0,155,222,.06);border:1px solid rgba(0,155,222,.12);transition:all .25s;">
+              <span><i class="fa-solid fa-futbol me-2" style="color:var(--celeste)"></i>Fútbol</span>
+              <span class="badge" style="background:rgba(0,155,222,.2);color:var(--celeste);">2</span>
+            </a>
+            <a href="#" onclick="filterNews('atletismo',null)" class="d-flex justify-content-between align-items-center text-decoration-none" style="color:var(--texto);padding:.5rem .7rem;border-radius:6px;background:rgba(244,192,48,.05);border:1px solid rgba(244,192,48,.12);transition:all .25s;">
+              <span><i class="fa-solid fa-person-running me-2" style="color:var(--dorado)"></i>Atletismo</span>
+              <span class="badge" style="background:rgba(244,192,48,.2);color:var(--dorado);">1</span>
+            </a>
+            <a href="#" onclick="filterNews('beisbol',null)" class="d-flex justify-content-between align-items-center text-decoration-none" style="color:var(--texto);padding:.5rem .7rem;border-radius:6px;background:rgba(120,60,200,.06);border:1px solid rgba(120,60,200,.12);transition:all .25s;">
+              <span><i class="fa-solid fa-baseball me-2" style="color:#b07fff"></i>Béisbol</span>
+              <span class="badge" style="background:rgba(120,60,200,.2);color:#b07fff;">1</span>
+            </a>
+            <a href="#" onclick="filterNews('natacion',null)" class="d-flex justify-content-between align-items-center text-decoration-none" style="color:var(--texto);padding:.5rem .7rem;border-radius:6px;background:rgba(0,200,180,.05);border:1px solid rgba(0,200,180,.12);transition:all .25s;">
+              <span><i class="fa-solid fa-person-swimming me-2" style="color:#00c8b4"></i>Natación</span>
+              <span class="badge" style="background:rgba(0,200,180,.2);color:#00c8b4;">1</span>
+            </a>
+            <a href="#" onclick="filterNews('general',null)" class="d-flex justify-content-between align-items-center text-decoration-none" style="color:var(--texto);padding:.5rem .7rem;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);transition:all .25s;">
+              <span><i class="fa-solid fa-star me-2" style="color:var(--dorado)"></i>General</span>
+              <span class="badge" style="background:rgba(255,255,255,.12);color:var(--blanco);">2</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="newsletter-box reveal-r">
+          <i class="fa-solid fa-envelope-open-text" style="font-size:2rem;color:var(--celeste);margin-bottom:.8rem;display:block;"></i>
+          <div class="newsletter-title">Boletín deportivo 2026</div>
+          <p class="newsletter-desc">Recibe las últimas noticias del deporte hondureño y cobertura especial del Mundial 2026.</p>
+          <input type="email" class="nl-input" placeholder="tu@correo.com"/>
+          <button class="btn-primary-hn w-100" style="justify-content:center;"><i class="fa-solid fa-paper-plane me-2"></i>Suscribirse</button>
+        </div>
+
+        <div class="sidebar-box reveal-r text-center mt-2">
+          <i class="fa-brands fa-instagram" style="font-size:2rem;color:#e1306c;margin-bottom:.6rem;display:block;"></i>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--blanco);margin-bottom:.3rem;">@ale_ssandrovz</div>
+          <p style="color:var(--texto);font-size:.82rem;margin-bottom:1rem;">Cobertura en vivo del Mundial 2026 y el deporte hondureño.</p>
+          <a href="https://www.instagram.com/ale_ssandrovz" target="_blank" class="btn-ig" style="font-size:.85rem;padding:.7rem 1.8rem;">
+            <i class="fa-brands fa-instagram"></i>&nbsp;Seguir
+          </a>
+        </div>
+
+      </div><!-- /sidebar -->
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container-xl">
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-brand">HN<span>DEPORTE</span></div>
+        <p class="footer-desc">Portal dedicado al deporte hondureño. Cobertura especial del año mundialista 2026.</p>
+        <div class="mt-3 d-flex gap-3">
+          <a href="https://www.instagram.com/ale_ssandrovz" target="_blank" style="color:var(--celeste);font-size:1.3rem;"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.facebook.com" target="_blank" style="color:var(--celeste);font-size:1.3rem;"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://www.twitter.com" target="_blank" style="color:var(--celeste);font-size:1.3rem;"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.youtube.com" target="_blank" style="color:var(--celeste);font-size:1.3rem;"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-heading"><i class="fa-solid fa-sitemap me-2"></i>Páginas del sitio</div>
+        <a href="index.html" class="footer-link"><i class="fa-solid fa-house"></i>Inicio</a>
+        <a href="futbol.html" class="footer-link"><i class="fa-solid fa-futbol"></i>Fútbol</a>
+        <a href="otros-deportes.html" class="footer-link"><i class="fa-solid fa-medal"></i>Otros Deportes</a>
+        <a href="noticias.html" class="footer-link"><i class="fa-solid fa-newspaper"></i>Noticias</a>
+        <a href="evento.html" class="footer-link"><i class="fa-solid fa-calendar-days"></i>Eventos</a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-heading"><i class="fa-solid fa-globe me-2"></i>Páginas oficiales</div>
+        <a href="https://www.fenafuth.com" target="_blank" class="footer-link"><i class="fa-solid fa-futbol"></i>FENAFUTH</a>
+        <a href="https://www.coh.org.hn" target="_blank" class="footer-link"><i class="fa-solid fa-medal"></i>Comité Olímpico Honduras</a>
+        <a href="https://www.concacaf.com" target="_blank" class="footer-link"><i class="fa-solid fa-earth-americas"></i>CONCACAF</a>
+        <a href="https://www.olympics.com" target="_blank" class="footer-link"><i class="fa-solid fa-ring"></i>Comité Olímpico Internacional</a>
+        <a href="https://www.fifa.com" target="_blank" class="footer-link"><i class="fa-solid fa-globe"></i>FIFA · Mundial 2026</a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-heading"><i class="fa-solid fa-link me-2"></i>Recursos deportivos</div>
+        <a href="https://www.worldathletics.org" target="_blank" class="footer-link"><i class="fa-solid fa-person-running"></i>World Athletics</a>
+        <a href="https://www.fiba.basketball" target="_blank" class="footer-link"><i class="fa-solid fa-basketball"></i>FIBA Basketball</a>
+        <a href="https://www.mlb.com" target="_blank" class="footer-link"><i class="fa-solid fa-baseball"></i>Major League Baseball</a>
+        <a href="https://www.worldaquatics.com" target="_blank" class="footer-link"><i class="fa-solid fa-person-swimming"></i>World Aquatics</a>
+        <a href="https://www.wkf.net" target="_blank" class="footer-link"><i class="fa-solid fa-hand-fist"></i>World Karate Federation</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 HNDEPORTE ·&nbsp; Honduras 🇭🇳 · Año Mundialista
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+  function filterNews(cat, btn) {
+    if (btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    document.querySelectorAll('.news-item').forEach(item => {
+      const show = cat === 'all' || item.dataset.cat === cat;
+      item.style.transition = 'opacity .35s, transform .35s';
+      if (show) { item.style.opacity='1'; item.style.transform='scale(1)'; item.style.display=''; }
+      else { item.style.opacity='0'; item.style.transform='scale(.95)'; setTimeout(()=>{ if(item.dataset.cat!==cat && cat!=='all') item.style.display='none'; },340); }
+    });
+  }
+</script>
+</body>
+</html>
